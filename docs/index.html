@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Heritage Hub — Flagship Cultural Discovery Experience</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Kannada:wght@400;600;700&family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --maroon: #6D1B2D;
+      --royal: #410B17;
+      --saffron: #E66C1F;
+      --gold: #D49B27;
+      --antique: #F6DC8A;
+      --cream: #FDF8EE;
+      --ivory: #F4E9D3;
+      --sand: #EAD6B5;
+      --green: #266A46;
+      --text: #211411;
+      --muted: #6C584D;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', 'Noto Sans Kannada', 'Noto Sans Devanagari', sans-serif;
+      background: radial-gradient(circle at 20% 20%, #4b101f 0%, #1b070c 60%, #0e0407 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 42px;
+      padding: 24px;
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* Desktop Showcase Panel beside the phone */
+    .showcase {
+      max-width: 440px;
+      color: var(--cream);
+      display: none;
+    }
+    @media (min-width: 980px) { .showcase { display: block; } }
+    .showcase-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 14px; border-radius: 999px;
+      background: rgba(246, 220, 138, 0.12);
+      border: 1px solid rgba(246, 220, 138, 0.4);
+      color: var(--antique); font-size: 12px; font-weight: 700;
+      margin-bottom: 18px;
+    }
+    .showcase h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 42px; line-height: 1.12;
+      color: var(--antique); margin-bottom: 14px;
+    }
+    .showcase p { font-size: 15px; line-height: 1.65; color: rgba(253,248,238,0.82); margin-bottom: 22px; }
+    .feature-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .feature-pill {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(246,220,138,0.2);
+      border-radius: 14px; padding: 11px 12px;
+      font-size: 12.5px; color: var(--cream); cursor: pointer;
+      transition: all .2s ease;
+    }
+    .feature-pill:hover { background: rgba(230,108,31,0.22); border-color: var(--antique); transform: translateY(-2px); }
+    .feature-pill strong { display: block; color: var(--antique); font-size: 13px; margin-bottom: 2px; }
+
+    /* Flagship Phone Bezel */
+    .phone {
+      width: 400px; height: 836px;
+      background: var(--cream);
+      border-radius: 46px;
+      border: 7px solid #2b1815;
+      box-shadow: 0 0 0 2px rgba(212,155,39,0.55), 0 32px 80px rgba(0,0,0,0.65);
+      display: flex; flex-direction: column;
+      overflow: hidden; position: relative;
+    }
+    .statusbar {
+      background: linear-gradient(135deg, var(--royal), var(--maroon));
+      color: rgba(255,255,255,0.9);
+      padding: 10px 22px 4px;
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 11px; font-weight: 700;
+    }
+    .notch {
+      width: 96px; height: 22px; background: #14080b; border-radius: 14px;
+      display: flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .notch-dot { width: 7px; height: 7px; border-radius: 50%; background: #3b2429; }
+
+    header {
+      background: linear-gradient(135deg, var(--royal), var(--maroon));
+      color: var(--cream);
+      padding: 8px 16px 14px;
+      display: flex; justify-content: space-between; align-items: center;
+      box-shadow: 0 6px 18px rgba(65,11,23,0.22);
+      z-index: 4;
+    }
+    .brand { display: flex; align-items: center; gap: 9px; }
+    .brand-crest {
+      width: 34px; height: 34px; border-radius: 11px;
+      background: rgba(246,220,138,0.16);
+      border: 1px solid rgba(246,220,138,0.55);
+      display: grid; place-items: center; font-size: 18px;
+    }
+    .brand-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 19px; font-weight: 800; color: var(--antique);
+      letter-spacing: 0.2px;
+    }
+    .header-actions { display: flex; align-items: center; gap: 6px; }
+    .lang-select {
+      background: rgba(255,255,255,0.14); color: #fff;
+      border: 1px solid rgba(246,220,138,0.55);
+      border-radius: 20px; padding: 5px 10px;
+      font-size: 11.5px; font-weight: 700; cursor: pointer;
+    }
+    .lang-select option { color: var(--text); }
+    .icon-btn {
+      width: 32px; height: 32px; border-radius: 50%;
+      background: rgba(255,255,255,0.12); border: none; color: #fff;
+      cursor: pointer; display: grid; place-items: center; font-size: 15px;
+    }
+
+    main {
+      flex: 1; overflow-y: auto; padding: 14px 14px 90px;
+      background-image: radial-gradient(rgba(212,155,39,0.11) 1px, transparent 1px);
+      background-size: 22px 22px;
+      scroll-behavior: smooth;
+    }
+    main::-webkit-scrollbar { width: 4px; }
+    main::-webkit-scrollbar-thumb { background: rgba(109,27,45,0.22); border-radius: 4px; }
+
+    /* Search & Stories */
+    .search-box {
+      display: flex; align-items: center; gap: 8px;
+      background: #fff; border-radius: 16px; padding: 9px 12px;
+      border: 1px solid var(--sand);
+      box-shadow: 0 3px 10px rgba(109,27,45,0.05);
+      margin-bottom: 14px;
+    }
+    .search-box input {
+      border: none; outline: none; background: transparent;
+      width: 100%; font-size: 13px; color: var(--text);
+    }
+
+    .stories { display: flex; gap: 11px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 14px; }
+    .stories::-webkit-scrollbar { display: none; }
+    .story { flex: 0 0 64px; text-align: center; cursor: pointer; }
+    .story-ring {
+      width: 58px; height: 58px; margin: 0 auto 5px;
+      padding: 2.5px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--saffron), var(--gold), var(--maroon));
+      transition: transform .2s;
+    }
+    .story:hover .story-ring { transform: scale(1.06); }
+    .story-inner {
+      width: 100%; height: 100%; border-radius: 50%;
+      background: var(--ivory); border: 2px solid var(--cream);
+      display: grid; place-items: center; font-size: 23px;
+    }
+    .story span { font-size: 10.5px; font-weight: 700; color: var(--text); display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    /* Cards */
+    .card {
+      background: #fff; border-radius: 20px; padding: 14px; margin-bottom: 12px;
+      border: 1px solid rgba(212,155,39,0.28);
+      box-shadow: 0 6px 18px rgba(109,27,45,0.06);
+      animation: fadeUp .3s ease both;
+    }
+    @keyframes fadeUp { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:none; } }
+
+    .hero {
+      background: linear-gradient(135deg, var(--royal), var(--maroon) 65%, #8a2c20);
+      color: var(--cream); border: 1px solid rgba(246,220,138,0.45);
+      position: relative; overflow: hidden;
+    }
+    .hero::after {
+      content: '☸'; position: absolute; right: -12px; bottom: -22px;
+      font-size: 110px; opacity: 0.08; color: var(--antique); pointer-events: none;
+    }
+    .hero h2 { font-family: 'Playfair Display', serif; color: var(--antique); font-size: 20px; margin-bottom: 3px; }
+    .stat-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+    .stat-chip {
+      background: rgba(0,0,0,0.26); border: 1px solid rgba(246,220,138,0.35);
+      padding: 5px 10px; border-radius: 20px; font-size: 11.5px; font-weight: 700; color: var(--antique);
+    }
+
+    .pill-row { display: flex; gap: 7px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 12px; }
+    .pill-row::-webkit-scrollbar { display: none; }
+    .pill {
+      background: #fff; border: 1px solid var(--sand); color: var(--maroon);
+      border-radius: 20px; padding: 7px 12px; font-size: 11.5px; font-weight: 700;
+      white-space: nowrap; cursor: pointer; transition: all .18s;
+    }
+    .pill.active, .pill:hover { background: var(--maroon); color: #fff; border-color: var(--maroon); }
+
+    .btn {
+      background: var(--maroon); color: #fff; border: none; border-radius: 13px;
+      padding: 9px 14px; font-weight: 700; font-size: 12.5px; cursor: pointer;
+      transition: transform .15s, opacity .15s;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn.saffron { background: linear-gradient(135deg, var(--saffron), #cf5115); }
+    .btn.green { background: var(--green); }
+    .btn.outline { background: transparent; border: 1.4px solid var(--gold); color: var(--maroon); }
+    .tag { display: inline-flex; align-items: center; gap: 4px; background: var(--ivory); color: var(--maroon); padding: 3px 9px; border-radius: 10px; font-size: 11px; font-weight: 700; }
+
+    /* BookMyShow-style Ticket Card */
+    .ticket {
+      background: #fff; border-radius: 18px; margin-bottom: 12px; overflow: hidden;
+      border: 1px solid rgba(212,155,39,0.35); position: relative;
+      box-shadow: 0 6px 16px rgba(109,27,45,0.07);
+    }
+    .ticket-top { padding: 14px; }
+    .ticket-divider {
+      border-top: 1.5px dashed var(--sand); position: relative; margin: 0 12px;
+    }
+    .ticket-divider::before, .ticket-divider::after {
+      content: ''; position: absolute; top: -10px; width: 18px; height: 18px;
+      background: var(--cream); border-radius: 50%; border: 1px solid rgba(212,155,39,0.3);
+    }
+    .ticket-divider::before { left: -22px; }
+    .ticket-divider::after { right: -22px; }
+    .ticket-bottom { padding: 10px 14px; display: flex; justify-content: space-between; align-items: center; background: #fffdf8; }
+
+    /* Reels Vertical Deck */
+    .reel-card {
+      height: 410px; border-radius: 24px; position: relative; overflow: hidden;
+      margin-bottom: 14px; padding: 18px; color: #fff;
+      display: flex; flex-direction: column; justify-content: space-between;
+      box-shadow: 0 12px 28px rgba(65,11,23,0.28);
+      user-select: none; cursor: pointer;
+    }
+    .reel-actions {
+      position: absolute; right: 12px; bottom: 72px;
+      display: flex; flex-direction: column; gap: 12px; align-items: center;
+    }
+    .reel-act-btn {
+      background: rgba(0,0,0,0.35); backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.22); color: #fff;
+      width: 44px; height: 44px; border-radius: 50%; cursor: pointer;
+      display: grid; place-items: center; font-size: 18px;
+    }
+    .heart-burst {
+      position: absolute; inset: 0; display: grid; place-items: center;
+      font-size: 84px; pointer-events: none; opacity: 0; transform: scale(0.4);
+      transition: all .25s ease;
+    }
+    .heart-burst.pop { opacity: 1; transform: scale(1.15); }
+
+    /* Google Maps Bazaar */
+    .map-box {
+      position: relative; height: 210px; border-radius: 22px;
+      background: #efe1c5; border: 1.5px solid var(--gold);
+      margin-bottom: 12px; overflow: hidden;
+      box-shadow: inset 0 0 24px rgba(109,27,45,0.08);
+    }
+    .pin {
+      position: absolute; padding: 5px 9px; border-radius: 14px; color: #fff;
+      font-size: 10.5px; font-weight: 800; cursor: pointer;
+      border: 2px solid #fff; box-shadow: 0 4px 10px rgba(0,0,0,0.28);
+      transition: transform .18s;
+    }
+    .pin.active { transform: scale(1.12); border-color: var(--antique); z-index: 3; }
+
+    /* Floating Bot & Nav */
+    .fab {
+      position: absolute; right: 14px; bottom: 76px;
+      background: linear-gradient(135deg, var(--royal), var(--maroon));
+      color: var(--antique); border: 1.5px solid var(--antique);
+      border-radius: 26px; padding: 10px 15px;
+      font-weight: 800; font-size: 12px; cursor: pointer;
+      box-shadow: 0 10px 22px rgba(65,11,23,0.38);
+      z-index: 10; transition: transform .18s;
+    }
+    .fab:hover { transform: translateY(-2px); }
+
+    nav {
+      display: grid; grid-template-columns: repeat(6, 1fr);
+      background: rgba(255,255,255,0.96); backdrop-filter: blur(10px);
+      border-top: 1px solid rgba(212,155,39,0.35);
+      padding: 7px 4px 11px; z-index: 5;
+    }
+    nav button {
+      background: none; border: none; font-size: 10px; font-weight: 700;
+      color: var(--muted); cursor: pointer;
+      display: flex; flex-direction: column; align-items: center; gap: 3px;
+    }
+    nav button .nav-ico { font-size: 17px; padding: 2px 10px; border-radius: 12px; }
+    nav button.active { color: var(--maroon); }
+    nav button.active .nav-ico { background: rgba(230,108,31,0.16); }
+
+    /* Modals & Toast */
+    .modal {
+      position: absolute; inset: 0; background: rgba(18,6,9,0.74);
+      backdrop-filter: blur(4px);
+      display: none; align-items: flex-end; z-index: 20;
+    }
+    .modal.open { display: flex; }
+    .sheet {
+      background: var(--cream); width: 100%; max-height: 84%;
+      border-radius: 26px 26px 0 0; padding: 18px; overflow-y: auto;
+      border-top: 2px solid var(--gold);
+    }
+    .sheet input, .sheet select {
+      width: 100%; padding: 10px 12px; border-radius: 12px;
+      border: 1px solid var(--sand); margin: 6px 0 10px; font-size: 13px; background: #fff;
+    }
+    .toast {
+      position: absolute; left: 16px; right: 16px; top: 88px;
+      background: var(--royal); color: var(--antique);
+      border: 1px solid var(--gold); border-radius: 14px;
+      padding: 10px 14px; font-size: 12.5px; font-weight: 700;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.35);
+      z-index: 30; opacity: 0; pointer-events: none; transform: translateY(-10px);
+      transition: all .22s ease;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+    .muted { color: var(--muted); font-size: 12px; }
+    .photo-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .grid-tile {
+      aspect-ratio: 1; border-radius: 12px; padding: 8px; color: #fff;
+      display: flex; align-items: flex-end; font-size: 10px; font-weight: 700;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <aside class="showcase">
+    <div class="showcase-badge">✨ Heritage Hub • Interactive Flagship Preview</div>
+    <h1>Instagram + BookMyShow + Google Maps for Indian Culture</h1>
+    <p>
+      Explore regional jathras, folk art reels, photo contests, live artisan bazaar maps, squad challenges, Heritage Passport AR, and <strong>Hub Mitra AI</strong> (powered by Botpress) in Kannada, English &amp; Hindi.
+    </p>
+    <div class="feature-grid">
+      <div class="feature-pill" onclick="state.tab='reels';render()"><strong>🎬 Reels</strong>12 vertical folk &amp; temple stories</div>
+      <div class="feature-pill" onclick="state.tab='photos';render()"><strong>📸 Photo Contests</strong>Watermark download &amp; IG grid</div>
+      <div class="feature-pill" onclick="state.tab='events';render()"><strong>🪔 15 Jathras</strong>Ticket stubs &amp; GPS check-in</div>
+      <div class="feature-pill" onclick="state.tab='bazaar';render()"><strong>🗺️ Bazaar Map</strong>Color pins &amp; Silk Trail</div>
+      <div class="feature-pill" onclick="openBot()"><strong>🤖 Hub Mitra</strong>Botpress + Polite Bargain Coach</div>
+      <div class="feature-pill" onclick="openUniqueModal()"><strong>🛂 Passport &amp; AR</strong>1912 Mysuru AR &amp; Audio Stories</div>
+    </div>
+  </aside>
+
+  <div class="phone">
+    <div class="statusbar">
+      <span>14:01</span>
+      <div class="notch"><div class="notch-dot"></div></div>
+      <span>5G • 98%</span>
+    </div>
+
+    <header>
+      <div class="brand">
+        <div class="brand-crest">🛕</div>
+        <div class="brand-name" id="appTitle">ಹೆರಿಟೇಜ್ ಹಬ್</div>
+      </div>
+      <div class="header-actions">
+        <select class="lang-select" id="langSelect">
+          <option value="kn">ಕನ್ನಡ</option>
+          <option value="en">English</option>
+          <option value="hi">हिन्दी</option>
+        </select>
+        <button class="icon-btn" title="Passport & AR" onclick="openUniqueModal()">🛂</button>
+      </div>
+    </header>
+
+    <div class="toast" id="toast"></div>
+    <main id="content"></main>
+
+    <button class="fab" onclick="openBot()">✨ Hub Mitra AI</button>
+    <nav id="bottomNav"></nav>
+
+    <!-- Hub Mitra Bot Modal -->
+    <div class="modal" id="botModal">
+      <div class="sheet">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+          <div>
+            <h3>✨ Hub Mitra AI</h3>
+            <div class="muted">Botpress Cloud • KN / EN / HI</div>
+          </div>
+          <button class="btn outline" onclick="closeModal('botModal')">Close</button>
+        </div>
+        <div class="pill-row">
+          <span class="pill active" onclick="setBotMode('chat', this)">Chat &amp; Planner</span>
+          <span class="pill" onclick="setBotMode('translate', this)">Voice &amp; Translate</span>
+          <span class="pill" onclick="setBotMode('bargain', this)">Bargain Coach</span>
+          <span class="pill" onclick="setBotMode('phrases', this)">6 Phrase Packs</span>
+        </div>
+        <div id="botBody"></div>
+      </div>
+    </div>
+
+    <!-- Story / AR / Unique Features Modal -->
+    <div class="modal" id="uniqueModal">
+      <div class="sheet" id="uniqueSheet"></div>
+    </div>
+  </div>
+
+<script>
+const state = {
+  lang: 'kn',
+  tab: 'home',
+  points: 1420,
+  stamps: 11,
+  district: 'Mysuru',
+  search: '',
+  photoMode: 'feed',
+  eventFilter: 'All',
+  botMode: 'chat',
+  selectedShop: 's1',
+  showTrail: true,
+  mapMode: 'india',
+  selectedIndiaPin: 'mysuru',
+  arHistoric: true,
+  indiaPins: [
+    { id:'mysuru', label:'Mysuru', x:40, y:75, color:'#6D1B2D', info:'Silk, Sandalwood & Dasara' },
+    { id:'bengaluru', label:'Bengaluru', x:46, y:72, color:'#266A46', info:'Karaga & Brass Bazaar' },
+    { id:'mangaluru', label:'Mangaluru', x:34, y:72, color:'#E66C1F', info:'Yakshagana & Karavali Food' },
+    { id:'hampi', label:'Hampi', x:41, y:63, color:'#D49B27', info:'Vijayanagara Stone Chariot' },
+    { id:'jaipur', label:'Jaipur', x:35, y:29, color:'#E66C1F', info:'Block Print & Textiles' },
+    { id:'pune', label:'Pune', x:34, y:54, color:'#6D1B2D', info:'Paithani & Deccan Craft' },
+  ],
+  events: [
+    { id:'e1', title:'Mysuru Dasara Cultural Utsav', titleKn:'ಮೈಸೂರು ದಸರಾ ಸಾಂಸ್ಕೃತಿಕ ಉತ್ಸವ', titleHi:'मैसूरु दशहरा सांस्कृतिक उत्सव', district:'Mysuru', venue:'Mysuru Palace Courtyard', date:'DEC 10 • 5:30 PM', fee:'Free', going:1840, checkedIn:false, jathra:true },
+    { id:'e2', title:'Bengaluru Historic Karaga', titleKn:'ಬೆಂಗಳೂರು ಐತಿಹಾಸಿಕ ಕರಗ', titleHi:'बेंगलुरु ऐतिहासिक करगा', district:'Bengaluru', venue:'Dharmaraya Swamy Temple', date:'TONIGHT • 11:00 PM', fee:'Free', going:2350, checkedIn:false, jathra:true },
+    { id:'e3', title:'Nanjangud Dodda Jathre', titleKn:'ನಂಜನಗೂಡು ದೊಡ್ಡ ಜಾತ್ರೆ', titleHi:'नंजनगुड दोड्डा जात्रा', district:'Mysuru', venue:'Kapila Riverbank', date:'TOMORROW • 6:30 AM', fee:'Free', going:1420, checkedIn:false, jathra:true },
+    { id:'e4', title:'Karavali Yakshagana Night', titleKn:'ಕರಾವಳಿ ಯಕ್ಷಗಾನ ರಾತ್ರಿ', titleHi:'करावलि यक्षगान रात्रि', district:'Mangaluru', venue:'Town Hall Amphitheatre', date:'SAT • 7:00 PM', fee:'₹150', going:610, checkedIn:false, jathra:false },
+  ],
+  reels: [
+    { id:'r1', title:'Dollu Kunitha Drum Beats at Mysuru', titleKn:'ಮೈಸೂರಿನಲ್ಲಿ ಡೊಳ್ಳು ಕುಣಿತದ ನಾದ', creator:'Kavya Gowda', loc:'Mysuru Palace', likes:2480, views:'31.2K', liked:false, saved:false, tag:'#FolkDanceChallenge', grad:'linear-gradient(155deg,#7A1C30,#DF6A22)' },
+    { id:'r2', title:'Midnight Bengaluru Karaga Procession', titleKn:'ಬೆಂಗಳೂರು ಕರಗ ಉತ್ಸವದ ಮೆರವಣಿಗೆ', creator:'Meera Nair', loc:'Tigalarapete, BLR', likes:3190, views:'44.5K', liked:false, saved:false, tag:'#MyJathra', grad:'linear-gradient(155deg,#4A1020,#B54A1C)' },
+    { id:'r3', title:'Yakshagana Makeup in 45 Seconds', titleKn:'45 ಸೆಕೆಂಡುಗಳಲ್ಲಿ ಯಕ್ಷಗಾನ ವೇಷಭೂಷಣ', creator:'Rohan Shetty', loc:'Udupi Matha Rd', likes:1890, views:'21.4K', liked:false, saved:false, tag:'#FolkArt', grad:'linear-gradient(155deg,#5A2B18,#C4861F)' },
+  ],
+  photos: [
+    { id:'p1', title:'Golden Illumination of Mysuru Palace', theme:'Temple Architecture', creator:'Kavya Gowda', likes:482, liked:false, grad:'linear-gradient(135deg,#6D1B2D,#D49B27)' },
+    { id:'p2', title:'Hot Bisi Bele Bath & Filter Kaapi', theme:'Street Food', creator:'Meera Nair', likes:390, liked:false, grad:'linear-gradient(135deg,#8F3219,#E66C1F)' },
+    { id:'p3', title:'Yakshagana Brass Kirita Crown', theme:'Folk Costumes', creator:'Rohan Shetty', likes:415, liked:false, grad:'linear-gradient(135deg,#470D1B,#9A4520)' },
+    { id:'p4', title:'Hampi Vittala Stone Chariot', theme:'Temple Architecture', creator:'Ananya Deshpande', likes:510, liked:false, grad:'linear-gradient(135deg,#5D3D1E,#C78C26)' },
+    { id:'p5', title:'Devaraja Market Kumkum Pyramids', theme:'Street Life', creator:'Kavya Gowda', likes:340, liked:false, grad:'linear-gradient(135deg,#8E1B30,#E66C1F)' },
+    { id:'p6', title:'Ilkal Zari Handloom Border', theme:'Folk Costumes', creator:'Pooja Sharma', likes:298, liked:false, grad:'linear-gradient(135deg,#3E1928,#A84231)' },
+  ],
+  shops: [
+    { id:'s1', name:'Kaveri Mysore Silk Emporium', cat:'Textile', color:'#6D1B2D', x:16, y:36, dist:'1.2 km', price:'₹1,800–₹28,000', rating:'4.8', item:'Royal Kasuti Mysore Silk Saree', itemPrice:5400 },
+    { id:'s2', name:'Sri Ganesh Sandalwood & Woodcraft', cat:'Art', color:'#D49B27', x:45, y:62, dist:'1.8 km', price:'₹350–₹12,000', rating:'4.7', item:'Channapatna Toy Set (5 pcs)', itemPrice:650 },
+    { id:'s3', name:'Guru Sweet Mart — Mysuru Pak', cat:'Food', color:'#E66C1F', x:68, y:26, dist:'0.9 km', price:'₹120–₹900', rating:'4.9', item:'Hot Ghee Mysuru Pak Box', itemPrice:420 },
+    { id:'s4', name:'Janapada Brass Collective', cat:'Souvenir', color:'#266A46', x:72, y:68, dist:'2.4 km', price:'₹150–₹4,500', rating:'4.6', item:'Bidriware Silver Diya', itemPrice:1350 },
+  ]
+};
+
+const i18n = {
+  kn: { title:'ಹೆರಿಟೇಜ್ ಹಬ್', greet:'ನಮಸ್ಕಾರ, ಕಾವ್ಯ ಗೌಡ!', sub:'ಕರ್ನಾಟಕದ ಜಾತ್ರೆ, ದೇವಾಲಯ, ಕಲೆ ಮತ್ತು ಬಜಾರ್', tabs:['ಮುಖಪುಟ','ರೀಲ್ಸ್','ಫೋಟೋ','ಜಾತ್ರೆ','ಶ್ರೇಣಿ','ಬಜಾರ್'] },
+  en: { title:'Heritage Hub', greet:'Namaskara, Kavya Gowda!', sub:'Explore Jathras, Temples, Folk Art & Bazaar', tabs:['Home','Reels','Photos','Events','Ranks','Bazaar'] },
+  hi: { title:'हेरिटेज हब', greet:'नमस्कार, काव्या गौड़ा!', sub:'जात्रा, मंदिर, लोक कला और बाज़ार की खोज', tabs:['होम','रील्स','फ़ोटो','कार्यक्रम','रैंकिंग','बाज़ार'] }
+};
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
+}
+
+document.getElementById('langSelect').addEventListener('change', (e) => {
+  state.lang = e.target.value;
+  render();
+  showToast('Language switched to ' + e.target.options[e.target.selectedIndex].text);
+});
+
+function renderNav() {
+  const keys = ['home','reels','photos','events','ranks','bazaar'];
+  const icons = ['🏠','🎬','📸','🪔','🏆','🛍️'];
+  const labels = i18n[state.lang].tabs;
+  document.getElementById('bottomNav').innerHTML = keys.map((k,i) => `
+    <button class="${state.tab===k?'active':''}" onclick="state.tab='${k}';render();">
+      <span class="nav-ico">${icons[i]}</span><span>${labels[i]}</span>
+    </button>
+  `).join('');
+}
+
+function render() {
+  document.getElementById('appTitle').textContent = i18n[state.lang].title;
+  renderNav();
+  const c = document.getElementById('content');
+
+  if (state.tab === 'home') {
+    c.innerHTML = `
+      <div class="search-box">
+        <span>🔍</span>
+        <input placeholder="Search Karaga, Mysore Silk, Hampi..." value="${state.search}" oninput="state.search=this.value" />
+      </div>
+
+      <div class="stories">
+        <div class="story" onclick="openStory('Live Karaga','Midnight floral procession live tonight in Bengaluru Pete!','events')"><div class="story-ring"><div class="story-inner">🔥</div></div><span>Live Karaga</span></div>
+        <div class="story" onclick="openStory('Dasara Reels','Top 12 Dollu Kunitha & folk reels from Mysuru','reels')"><div class="story-ring"><div class="story-inner">🥁</div></div><span>Dasara Reels</span></div>
+        <div class="story" onclick="openStory('Photo Contest','Weekly Theme: Temple Architecture & Street Food','photos')"><div class="story-ring"><div class="story-inner">📸</div></div><span>Contest</span></div>
+        <div class="story" onclick="openStory('Silk Trail','Mysuru Silk & Sandalwood interactive map route','bazaar')"><div class="story-ring"><div class="story-inner">🧵</div></div><span>Silk Trail</span></div>
+        <div class="story" onclick="openUniqueModal()"><div class="story-ring"><div class="story-inner">🏛️</div></div><span>AR 1912</span></div>
+      </div>
+
+      <div class="card hero">
+        <h2>${i18n[state.lang].greet}</h2>
+        <p style="font-size:12.5px;opacity:0.9">${i18n[state.lang].sub}</p>
+        <div class="stat-row">
+          <span class="stat-chip">⭐ ${state.points} pts</span>
+          <span class="stat-chip">🛂 ${state.stamps} Stamps</span>
+          <span class="stat-chip">📍 ${state.district}</span>
+        </div>
+      </div>
+
+      <div class="pill-row">
+        <span class="pill" onclick="state.tab='ranks';render()">🏆 Leaderboard &amp; Vouchers</span>
+        <span class="pill" onclick="openSquadModal()">👥 Mysuru Explorers Squad</span>
+        <span class="pill" onclick="openUniqueModal()">✨ Passport &amp; AR</span>
+      </div>
+
+      <div class="card" style="background:linear-gradient(135deg,#E66C1F,#C44714);color:#fff;border:none;cursor:pointer;" onclick="state.tab='events';render()">
+        <div style="font-size:10.5px;font-weight:800;color:#F6DC8A;letter-spacing:.5px;">● LIVE JATHRA • +50 PTS CHECK-IN</div>
+        <div style="font-weight:800;font-size:16px;margin:4px 0">Bengaluru Historic Karaga Festival</div>
+        <div style="font-size:12px;opacity:0.92">Dharmaraya Swamy Temple • 2,350 Going →</div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <strong>🎬 Trending Heritage Reels</strong>
+          <button class="btn outline" style="padding:5px 10px;font-size:11px;" onclick="state.tab='reels';render()">See All</button>
+        </div>
+        ${state.reels.slice(0,2).map(r=>`
+          <div style="padding:8px 0;border-bottom:1px solid #f2e4cc;display:flex;justify-content:space-between;align-items:center;">
+            <div><strong>${state.lang==='kn'?r.titleKn:r.title}</strong><div class="muted">${r.creator} • ${r.views} views</div></div>
+            <span class="tag">${r.tag}</span>
+          </div>
+        `).join('')}
+      </div>
+    `;
+  } else if (state.tab === 'reels') {
+    c.innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <h3>🎬 Cultural Reels (15–90s)</h3>
+        <button class="btn saffron" onclick="uploadReel()">+ Upload (+10 pts)</button>
+      </div>
+      <div class="pill-row">
+        <span class="pill active">For You</span>
+        <span class="pill" onclick="showToast('Filtered by creators you follow')">Following</span>
+        <span class="pill" onclick="showToast('Showing ${state.district} nearby reels')">Nearby (${state.district})</span>
+        <span class="pill" onclick="showToast('Hashtag challenge: #MyJathra')">#MyJathra</span>
+      </div>
+      ${state.reels.map(r => `
+        <div class="reel-card" style="background:${r.grad}" ondblclick="doubleTapReel('${r.id}', this)">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span class="tag">${r.tag}</span>
+            <span style="font-size:11px;background:rgba(0,0,0,0.35);padding:4px 9px;border-radius:12px;">🎵 ${r.views} views</span>
+          </div>
+          <div class="heart-burst" id="hb-${r.id}">💛</div>
+          <div class="reel-actions">
+            <button class="reel-act-btn" onclick="event.stopPropagation();likeReel('${r.id}')">${r.liked?'❤️':'🤍'}</button>
+            <span style="font-size:11px;font-weight:700">${r.likes}</span>
+            <button class="reel-act-btn" onclick="event.stopPropagation();showToast('Comments opened for ${r.creator}')">💬</button>
+            <button class="reel-act-btn" onclick="event.stopPropagation();saveReel('${r.id}')">${r.saved?'🔖':'📑'}</button>
+          </div>
+          <div style="padding-right:56px;">
+            <div style="font-weight:800;font-size:13.5px;margin-bottom:4px;">@${r.creator.replace(' ','_').toLowerCase()} • <span style="color:var(--antique)">Follow</span></div>
+            <div style="font-size:16px;font-weight:800;margin-bottom:4px;">${state.lang==='kn'?r.titleKn:r.title}</div>
+            <div style="font-size:11.5px;opacity:.88">📍 ${r.loc} • Double-tap to ❤️</div>
+          </div>
+        </div>
+      `).join('')}
+    `;
+  } else if (state.tab === 'photos') {
+    c.innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <h3>📸 Heritage Photos</h3>
+        <button class="btn saffron" onclick="uploadPhoto()">+ Upload (+10 pts)</button>
+      </div>
+      <div class="pill-row">
+        <span class="pill ${state.photoMode==='feed'?'active':''}" onclick="state.photoMode='feed';render()">Feed &amp; Contests</span>
+        <span class="pill ${state.photoMode==='grid'?'active':''}" onclick="state.photoMode='grid';render()">IG Grid View</span>
+      </div>
+      ${state.photoMode === 'grid' ? `
+        <div class="photo-grid">
+          ${state.photos.map(p => `<div class="grid-tile" style="background:${p.grad}" onclick="showToast('© ${p.creator} • Watermarked Download Ready')">${p.title}</div>`).join('')}
+        </div>
+      ` : state.photos.map(p => `
+        <div class="card">
+          <div style="height:125px;border-radius:14px;background:${p.grad};padding:12px;color:#fff;display:flex;flex-direction:column;justify-content:space-between;margin-bottom:10px;">
+            <span class="tag" style="align-self:flex-start;">🏆 ${p.theme}</span>
+            <strong style="font-size:15px;">${p.title}</strong>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span class="muted">By ${p.creator}</span>
+            <div style="display:flex;gap:8px;">
+              <button class="btn" onclick="likePhoto('${p.id}')">${p.liked?'❤️':'🤍'} ${p.likes}</button>
+              <button class="btn outline" onclick="showToast('Saved with © ${p.creator} • Heritage Hub watermark!')">⬇ Credit</button>
+            </div>
+          </div>
+        </div>
+      `).join('')}
+    `;
+  } else if (state.tab === 'events') {
+    const filtered = state.events.filter(e => {
+      if (state.eventFilter === 'Jathra Only') return e.jathra;
+      if (state.eventFilter === 'Free Entry') return e.fee === 'Free';
+      if (state.eventFilter === 'Mysuru') return e.district === 'Mysuru';
+      return true;
+    });
+    c.innerHTML = `
+      <h3 style="margin-bottom:10px;">🪔 Regional Events &amp; Jathras</h3>
+      <div class="pill-row">
+        ${['All','Jathra Only','Free Entry','Mysuru'].map(f => `
+          <span class="pill ${state.eventFilter===f?'active':''}" onclick="state.eventFilter='${f}';render()">${f}</span>
+        `).join('')}
+      </div>
+      ${filtered.map(e => `
+        <div class="ticket">
+          <div class="ticket-top">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+              <span class="tag">📍 ${e.district}</span>
+              <span style="font-size:11px;font-weight:800;color:${e.fee==='Free'?'var(--green)':'var(--saffron)'}">${e.fee==='Free'?'FREE ENTRY':e.fee}</span>
+            </div>
+            <h4 style="font-size:15.5px;margin-bottom:4px;">${state.lang==='kn'?e.titleKn:(state.lang==='hi'?e.titleHi:e.title)}</h4>
+            <div class="muted">${e.venue} • ${e.date}</div>
+          </div>
+          <div class="ticket-divider"></div>
+          <div class="ticket-bottom">
+            <span class="muted">👥 ${e.going} Going</span>
+            <button class="btn ${e.checkedIn?'green':'saffron'}" onclick="checkIn('${e.id}')">
+              ${e.checkedIn ? '✅ Stamp Collected' : '📍 GPS Check-In (+50 pts)'}
+            </button>
+          </div>
+        </div>
+      `).join('')}
+    `;
+  } else if (state.tab === 'ranks') {
+    c.innerHTML = `
+      <h3 style="margin-bottom:10px;">🏆 Leaderboard &amp; Wallet</h3>
+      <div class="card hero">
+        <h2>Rank #1 • ${state.points} pts</h2>
+        <p style="font-size:12px;">Gold Reel Creator • Heritage Explorer (${state.stamps} stamps)</p>
+      </div>
+      <div class="card"><strong>🥇 #1 Kavya Gowda</strong> <span style="float:right;font-weight:800;color:var(--maroon)">${state.points} pts</span><div class="muted">Mysuru • Gold Badge</div></div>
+      <div class="card"><strong>🥈 #2 Rohan Shetty</strong> <span style="float:right;font-weight:800;color:var(--maroon)">1290 pts</span><div class="muted">Mangaluru • Silver Badge</div></div>
+      <div class="card"><strong>🥉 #3 Ananya Deshpande</strong> <span style="float:right;font-weight:800;color:var(--maroon)">1180 pts</span><div class="muted">Hampi • Bronze Badge</div></div>
+      <div class="card">
+        <strong>🎟️ Voucher Wallet</strong>
+        <div style="margin-top:8px;padding:10px;border-radius:12px;background:var(--ivory);display:flex;justify-content:space-between;align-items:center;">
+          <div><strong>15% OFF Mysore Silk</strong><div class="muted">Code: HH-SILK-2026-GOLD</div></div>
+          <button class="btn" onclick="showToast('Voucher QR presented at Kaveri Silk Emporium!')">Use</button>
+        </div>
+      </div>
+    `;
+  } else if (state.tab === 'bazaar') {
+    const sel = state.shops.find(s => s.id === state.selectedShop) || state.shops[0];
+    const activePin = state.indiaPins.find(p => p.id === state.selectedIndiaPin) || state.indiaPins[0];
+    c.innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <h3>🗺️ Heritage &amp; Bazaar Map</h3>
+        <span class="pill ${state.showTrail?'active':''}" onclick="state.showTrail=!state.showTrail;render()">🧵 Trail</span>
+      </div>
+      <div class="pill-row">
+        <span class="pill ${state.mapMode==='india'?'active':''}" onclick="state.mapMode='india';render()">🇮🇳 India Map</span>
+        <span class="pill ${state.mapMode==='street'?'active':''}" onclick="state.mapMode='street';render()">📍 Local Street (${state.district})</span>
+      </div>
+      ${state.mapMode === 'india' ? `
+        <div class="map-box" style="height:230px;background:linear-gradient(180deg,#F7EEDB,#ECD6B4);">
+          <svg viewBox="0 0 110 115" style="position:absolute;inset:0;width:100%;height:100%;">
+            <polygon points="44,5 50,3 56,7 53,14 58,18 62,23 71,26 76,23 79,26 86,25 94,20 99,23 95,30 91,37 88,35 86,42 83,37 80,34 76,35 75,42 71,47 67,53 61,61 55,70 52,79 51,89 47,98 43,105 39,97 37,87 34,78 31,69 30,59 29,49 25,48 19,49 15,44 20,39 16,36 22,34 26,28 32,21 36,15 39,10"
+              fill="#FFFBF2" stroke="#6D1B2D" stroke-width="1.4" />
+            <polygon points="35,68 43,69 45,80 40,87 35,85 33,76"
+              fill="rgba(230,108,31,0.28)" stroke="#E66C1F" stroke-width="1.2" />
+            ${state.showTrail ? `<path d="M39 72 L45 81 L40 84 L33 81" stroke="#6D1B2D" stroke-width="1.4" stroke-dasharray="3 2" fill="none"/>` : ''}
+          </svg>
+          <span class="tag" style="position:absolute;top:8px;left:10px;background:rgba(255,255,255,0.9);">🇮🇳 India Cultural Map • Karnataka Highlighted</span>
+          ${state.indiaPins.map(p => `
+            <div class="pin ${activePin.id===p.id?'active':''}" style="left:${p.x}%;top:${p.y}%;background:${p.color};font-size:9.5px;padding:3px 7px;" onclick="state.selectedIndiaPin='${p.id}';state.district='${p.label==='Hampi'?'Hampi':p.label}';showToast('${p.label}: ${p.info}');render()">
+              📍 ${p.label}
+            </div>
+          `).join('')}
+        </div>
+      ` : `
+        <div class="map-box">
+          <svg viewBox="0 0 360 200" style="position:absolute;inset:0;width:100%;height:100%;">
+            <path d="M0 32 Q160 8 360 48" stroke="#B5D8E6" stroke-width="11" fill="none" stroke-linecap="round"/>
+            <rect x="24" y="116" width="84" height="52" rx="12" fill="#D7E5C4"/>
+            <line x1="0" y1="98" x2="360" y2="98" stroke="#fff" stroke-width="7"/>
+            <line x1="162" y1="0" x2="180" y2="200" stroke="#fff" stroke-width="7"/>
+            <circle cx="171" cy="98" r="15" fill="#efe1c5" stroke="#fff" stroke-width="6"/>
+            <circle cx="171" cy="98" r="6" fill="#1565C0"/>
+            ${state.showTrail ? `<path d="M68 82 L175 130 L255 62 L270 144" stroke="#6D1B2D" stroke-width="3" stroke-dasharray="6 4" fill="none"/>` : ''}
+          </svg>
+          ${state.shops.map(s => `
+            <div class="pin ${sel.id===s.id?'active':''}" style="left:${s.x}%;top:${s.y}%;background:${s.color}" onclick="state.selectedShop='${s.id}';render()">
+              ${s.cat} 🎟️
+            </div>
+          `).join('')}
+        </div>
+      `}
+      <div class="card" style="border:2px solid var(--saffron);">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <span class="tag">${sel.cat} • Voucher Accepted</span>
+          <strong style="color:var(--gold)">★ ${sel.rating}</strong>
+        </div>
+        <h4 style="margin:8px 0 3px;font-size:16px;">${sel.name}</h4>
+        <div class="muted">${sel.dist} • ${sel.price} • ${sel.item} (₹${sel.itemPrice})</div>
+        <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;">
+          <button class="btn" onclick="showToast('Reserved ${sel.item} for shop pickup!')">Reserve Pickup</button>
+          <button class="btn saffron" onclick="openBotBargain('${sel.item}', ${sel.itemPrice})">🤝 Ask Bot to Bargain</button>
+          <button class="btn outline" onclick="showToast('Opening Google Maps directions...')">Directions</button>
+        </div>
+      </div>
+    `;
+  }
+}
+
+function doubleTapReel(id, el) {
+  const r = state.reels.find(x => x.id === id);
+  if (!r.liked) { r.liked = true; r.likes += 1; }
+  const hb = document.getElementById('hb-' + id);
+  if (hb) {
+    hb.classList.add('pop');
+    setTimeout(() => { hb.classList.remove('pop'); render(); }, 550);
+  }
+}
+function likeReel(id){ const r=state.reels.find(x=>x.id===id); r.liked=!r.liked; r.likes+=r.liked?1:-1; render(); }
+function saveReel(id){ const r=state.reels.find(x=>x.id===id); r.saved=!r.saved; showToast(r.saved?'Saved to your Reels':'Removed from saved'); render(); }
+function uploadReel(){ state.reels.unshift({id:'r'+Date.now(),title:'New Cultural Reel Upload',titleKn:'ಹೊಸ ಸಾಂಸ್ಕೃತಿಕ ರೀಲ್ ಅಪ್‌ಲೋಡ್',creator:'Kavya Gowda',loc:state.district,likes:1,views:'1',liked:true,saved:false,tag:'#MyJathra',grad:'linear-gradient(155deg,#6D1B2D,#E66C1F)'}); state.points+=10; showToast('Reel published! +10 pts earned'); render(); }
+function likePhoto(id){ const p=state.photos.find(x=>x.id===id); p.liked=!p.liked; p.likes+=p.liked?1:-1; render(); }
+function uploadPhoto(){ state.photos.unshift({id:'p'+Date.now(),title:'New Temple Photo Contest Entry',theme:'Temple Architecture',creator:'Kavya Gowda',likes:1,liked:true,grad:'linear-gradient(135deg,#6D1B2D,#D49B27)'}); state.points+=10; showToast('Photo entered into Weekly Contest! +10 pts'); render(); }
+function checkIn(id){ const e=state.events.find(x=>x.id===id); if(e.checkedIn) return; e.checkedIn=true; state.points+=50; state.stamps+=1; showToast('Checked in via GPS! +50 pts & +1 Passport Stamp'); render(); }
+
+function openStory(title, sub, targetTab) {
+  const m = document.getElementById('uniqueModal');
+  document.getElementById('uniqueSheet').innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+      <h3>✨ ${title}</h3>
+      <button class="btn outline" onclick="closeModal('uniqueModal')">Close</button>
+    </div>
+    <div class="card hero">
+      <p style="font-size:15px;line-height:1.5;">${sub}</p>
+    </div>
+    <button class="btn saffron" style="width:100%" onclick="closeModal('uniqueModal');state.tab='${targetTab}';render()">Explore Now →</button>
+  `;
+  m.classList.add('open');
+}
+
+function openSquadModal() {
+  const m = document.getElementById('uniqueModal');
+  document.getElementById('uniqueSheet').innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+      <h3>👥 Mysuru Explorers Squad</h3>
+      <button class="btn outline" onclick="closeModal('uniqueModal')">Close</button>
+    </div>
+    <div class="card">
+      <strong>Challenge: Visit 3 jathras together this month</strong>
+      <div class="muted" style="margin:6px 0;">Progress: 2 / 3 completed • 2,450 Squad pts</div>
+      <button class="btn saffron" onclick="state.points+=80;closeModal('uniqueModal');showToast('Squad Check-In complete! +80 pts');render()">Squad Check-In (+80 pts)</button>
+    </div>
+    <div class="card">
+      <strong>💬 Squad Chat</strong>
+      <p class="muted" style="margin-top:6px;"><b>Ananya:</b> Meet at Nanjangud temple gate at 6:15 AM!</p>
+      <p class="muted" style="margin-top:4px;"><b>Meera:</b> Bringing my camera for the contest!</p>
+    </div>
+  `;
+  m.classList.add('open');
+}
+
+function openUniqueModal() {
+  const m = document.getElementById('uniqueModal');
+  document.getElementById('uniqueSheet').innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+      <h3>🛂 Passport, AR &amp; Audio Stories</h3>
+      <button class="btn outline" onclick="closeModal('uniqueModal')">Close</button>
+    </div>
+    <div class="card hero">
+      <h2>${state.stamps} Digital Stamps</h2>
+      <p style="font-size:12px;">10+ Stamps Unlocked: Heritage Explorer Badge</p>
+    </div>
+    <div class="card">
+      <strong>🏛️ AR Time Travel — Mysuru Palace</strong>
+      <p class="muted" style="margin:6px 0;">Toggle between Today and <b>1912 Royal Durbar View</b> (97,000 brass oil-to-electric bulbs).</p>
+      <button class="btn" onclick="state.arHistoric=!state.arHistoric;showToast(state.arHistoric?'Viewing 1912 Royal Durbar AR':'Viewing Present Day')">Toggle 1912 AR Overlay</button>
+    </div>
+    <div class="card">
+      <strong>🎧 Audio Story (3:20 min)</strong>
+      <p class="muted" style="margin:6px 0;">"How Bengaluru Karaga Began 300 Years Ago"</p>
+      <button class="btn saffron" onclick="showToast('Playing Kannada + English Audio Story...')">▶ Listen Story</button>
+    </div>
+  `;
+  m.classList.add('open');
+}
+
+function closeModal(id){ document.getElementById(id).classList.remove('open'); }
+function openBot(){ document.getElementById('botModal').classList.add('open'); renderBotBody(); }
+function openBotBargain(item, price){
+  state.botMode='bargain';
+  openBot();
+  document.getElementById('bargainInput').value = `This ${item} is ₹${price}, I want it for ₹${Math.round(price*0.78)}`;
+  runBargain();
+}
+function setBotMode(mode, el){
+  state.botMode = mode;
+  el.parentElement.querySelectorAll('.pill').forEach(p=>p.classList.remove('active'));
+  el.classList.add('active');
+  renderBotBody();
+}
+
+function renderBotBody(){
+  const b = document.getElementById('botBody');
+  if (state.botMode==='chat') {
+    b.innerHTML = `
+      <p class="muted">Ask in Kannada, English, or Hindi (1-day plans, legends, captions):</p>
+      <input id="chatQ" value="Plan a 1-day heritage trip in ${state.district}" />
+      <button class="btn saffron" onclick="runChat()">Ask Hub Mitra</button>
+      <div id="botAns" class="card" style="margin-top:10px;display:none;"></div>
+    `;
+  } else if (state.botMode==='translate') {
+    b.innerHTML = `
+      <p class="muted">Instant Translator + Voice Mode with pronunciation:</p>
+      <input id="trIn" value="How much is this silk saree?" />
+      <div style="display:flex;gap:8px;">
+        <button class="btn" onclick="document.getElementById('trOut').style.display='block'">Translate to Kannada</button>
+        <button class="btn saffron" onclick="showToast('Voice Mode: Speaking Kannada pronunciation...')">🎙️ Voice</button>
+      </div>
+      <div id="trOut" class="card" style="margin-top:10px;display:none;">
+        <strong>Kannada:</strong> ಈ ರೇಷ್ಮೆ ಸೀರೆಯ ಬೆಲೆ ಎಷ್ಟು?<br/>
+        <strong>Pronounce:</strong> "Ee reshme seereya bele eshtu?"
+      </div>
+    `;
+  } else if (state.botMode==='bargain') {
+    b.innerHTML = `
+      <p class="muted">Polite &amp; Respectful Bargain Coach:</p>
+      <input id="bargainInput" value="This silk saree is ₹5000, I want it for ₹3500" />
+      <button class="btn saffron" onclick="runBargain()">Get 3 Polite Lines + Fair Range</button>
+      <div id="bargainOut" class="card" style="margin-top:10px;display:none;"></div>
+    `;
+  } else {
+    b.innerHTML = `
+      <div class="card"><strong>1. Asking Temple Directions</strong><div class="muted">KN: "Devalayakke daari yaavudu?" • HI: "Mandir ka raasta kidhar hai?"</div></div>
+      <div class="card"><strong>2. Asking About Veg / Spicy Food</strong><div class="muted">KN: "Idu shuddha sasyaahaariyaa? Khaara kadime irali"</div></div>
+      <div class="card"><strong>3. Talking to a Folk Artist</strong><div class="muted">KN: "Nimma pradarshana adbhutavaagittu!"</div></div>
+    `;
+  }
+}
+
+function runChat(){
+  const q = document.getElementById('chatQ').value || 'Mysuru';
+  const ans = document.getElementById('botAns');
+  ans.style.display='block';
+  ans.innerHTML = `<strong>Hub Mitra:</strong> 1-Day ${state.district} Heritage Plan:<br/>• 7:30 AM Heritage Temple &amp; Palace Trail<br/>• 11:00 AM Silk &amp; Sandalwood Bazaar Walk<br/>• 5:30 PM Evening Folk Dance &amp; Jathra Check-in (+50 pts).`;
+}
+function runBargain(){
+  const out = document.getElementById('bargainOut');
+  out.style.display='block';
+  out.innerHTML = `<strong>Fair Price Range:</strong> ~75%–85% of quoted price.<br/><br/>
+  1) "ಅಣ್ಣಾ/ಅಕ್ಕಾ, ನಿಮ್ಮ ಕಲೆ ತುಂಬಾ ಚೆನ್ನಾಗಿದೆ. ನನ್ನ ಬಜೆಟ್‌ಗೆ ಸ್ವಲ್ಪ ಕಡಿಮೆ ಮಾಡಿಕೊಡ್ತೀರಾ?"<br/>
+  <em>("Anna/Akka, nimma kale tumba chennagide. Nanna budget-ge svalpa kadime maadikodteera?")</em><br/><br/>
+  2) "ಎರಡು ತಗೊಂಡ್ರೆ ಒಳ್ಳೆಯ ಬೆಲೆ ಕೊಡ್ತೀರಾ?" (If I buy two, could you offer a better price?)<br/><br/>
+  3) "ಧನ್ಯವಾದಗಳು, ನಾನು ಸ್ವಲ್ಪ ನೋಡಿ ವಾಪಸ್ ಬರ್ತೀನಿ" (Walk away politely)`;
+}
+
+render();
+</script>
+</body>
+</html>
